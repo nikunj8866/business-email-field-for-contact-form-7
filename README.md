@@ -1,6 +1,6 @@
 # Business Email Field for Contact Form 7
 
-[![CI](https://github.com/nikunj8866/business-email-field-for-cf7/actions/workflows/ci.yml/badge.svg)](https://github.com/nikunj8866/business-email-field-for-cf7/actions/workflows/ci.yml)
+[![CI](https://github.com/nikunj8866/business-email-field-for-contact-form-7/actions/workflows/ci.yml/badge.svg)](https://github.com/nikunj8866/business-email-field-for-contact-form-7/actions/workflows/ci.yml)
 
 Adds a `[business_email]` field to [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) that rejects free, personal and disposable email addresses (Gmail, Yahoo, Outlook, Mailinator and about 37,000 more).
 
