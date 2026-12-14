@@ -128,7 +128,7 @@ class Test_Form_Tag extends TestCase {
 		Form_Tag::render( new WPCF7_FormTag( 'business_email', 'e' ) );
 
 		$included = array_map( 'realpath', get_included_files() );
-		$data     = realpath( dirname( __DIR__ ) . '/includes/data/blocked-domains.php' );
+		$data     = realpath( dirname( __DIR__ ) . '/includes/core/data/blocked-domains.php' );
 
 		// Other test classes may already have loaded the list in this process.
 		if ( in_array( $data, $included, true ) ) {

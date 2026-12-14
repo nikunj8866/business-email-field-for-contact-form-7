@@ -90,70 +90,36 @@ final class Validation {
 	 *         Null for an empty optional field. `message` is empty when valid.
 	 */
 	public static function check( $value, $is_required, $form_id, $field_name ) {
-		if ( null === $value || '' === $value || ( is_string( $value ) && '' === trim( $value ) ) ) {
-			if ( ! $is_required ) {
-				return null;
-			}
+		$check = Domain_Rules::checker()->check( $value, $is_required, $form_id, $field_name );
 
-			return self::outcome(
-				self::RESULT_REQUIRED,
-				'',
-				Message_Manager::get( Message_Manager::REQUIRED, '', '', $form_id, $field_name )
-			);
+		if ( null === $check ) {
+			return null;
 		}
 
-		$domain = Domain_Validator::get_email_domain( $value );
+		switch ( $check['result'] ) {
+			case self::RESULT_VALID:
+				return self::outcome( self::RESULT_VALID, $check['domain'], '' );
 
-		if ( '' === $domain ) {
-			return self::outcome(
-				self::RESULT_INVALID,
-				'',
-				Message_Manager::get(
-					Message_Manager::INVALID,
-					is_string( $value ) ? $value : '',
-					'',
-					$form_id,
-					$field_name
-				)
-			);
-		}
+			case self::RESULT_REQUIRED:
+				$type = Message_Manager::REQUIRED;
+				break;
 
-		$email    = trim( $value );
-		$rule     = Domain_Rule_Resolver::resolve( $domain, $form_id, $field_name );
-		$is_valid = Domain_Rule_Resolver::BLOCKED !== $rule['decision'];
+			case self::RESULT_INVALID:
+				$type = Message_Manager::INVALID;
+				break;
 
-		/**
-		 * Filters the domain-policy result for a syntactically valid email.
-		 *
-		 * Runs after the domain rules are resolved. It does not run for empty
-		 * or malformed values, so it cannot make them valid.
-		 *
-		 * @since 1.0.0
-		 *
-		 * @param bool   $is_valid   Result of the domain rules.
-		 * @param string $email      Submitted email address.
-		 * @param string $domain     Normalized domain.
-		 * @param int    $form_id    CF7 form ID.
-		 * @param string $field_name CF7 field name.
-		 */
-		$is_valid = (bool) apply_filters( 'befcf7_validate_business_email', $is_valid, $email, $domain, $form_id, $field_name );
+			case self::RESULT_BLOCKED:
+				$type = Message_Manager::BLOCKED;
+				break;
 
-		if ( $is_valid ) {
-			return self::outcome( self::RESULT_VALID, $domain, '' );
-		}
-
-		if ( Domain_Rule_Resolver::BLOCKED === $rule['decision'] ) {
-			return self::outcome(
-				self::RESULT_BLOCKED,
-				$domain,
-				Message_Manager::get( Message_Manager::BLOCKED, $email, $domain, $form_id, $field_name )
-			);
+			default:
+				$type = Message_Manager::VALIDATION;
 		}
 
 		return self::outcome(
-			self::RESULT_REJECTED,
-			$domain,
-			Message_Manager::get( Message_Manager::VALIDATION, $email, $domain, $form_id, $field_name )
+			$check['result'],
+			$check['domain'],
+			Message_Manager::get( $type, $check['email'], $check['domain'], $form_id, $field_name )
 		);
 	}
 

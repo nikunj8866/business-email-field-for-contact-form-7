@@ -29,10 +29,8 @@ composer package     # build build/business-email-field-for-contact-form-7.zip (
 | Path | Purpose |
 |---|---|
 | `business-email-field-for-contact-form-7.php` | Plugin header and bootstrap |
-| `includes/` | Plugin classes |
-| `includes/data/blocked-domains.php` | Generated blocked-domain list. Do not edit by hand. |
-| `bin/build-blocked-domains.php` | Rebuilds the list: `composer build:domains` |
-| `bin/project-blocked-domains.txt` | Domains this project adds to the upstream lists |
+| `includes/` | Contact Form 7 integration: form-tag, validation, messages, hooks |
+| `includes/core/` | Copy of [business-email-core](https://github.com/nikunj8866/business-email-core): email checks, domain rules and the blocked-domain list. Do not edit here. |
 | `bin/wporg-assets/` | Sources and scripts for the banner, icon and screenshots |
 | `.wordpress-org/` | WordPress.org banner, icons and screenshots (SVN `assets/`) |
 | `tests/` | PHPUnit tests |
@@ -41,7 +39,7 @@ Only the files not listed in `.distignore` ship in the plugin zip.
 
 ## Releasing
 
-1. Refresh the domain list: `composer build:domains`, then `composer test`.
+1. To ship a newer domain list or core fix, update [business-email-core](https://github.com/nikunj8866/business-email-core), then copy it in from the core folder with `php bin/sync.php ../business-email-field-cf-7 BusinessEmailFieldForCF7`, and run `composer test`.
 2. Bump the version in three places, all to the same value:
    - `Version:` in `business-email-field-for-contact-form-7.php`
    - `BEFCF7_VERSION` in `business-email-field-for-contact-form-7.php`

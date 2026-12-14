@@ -44,7 +44,7 @@ The predefined blocked-domain list combines:
 * [disposable-email-domains](https://github.com/disposable-email-domains/disposable-email-domains), CC0 1.0.
 * Additional email alias and regional provider domains maintained by this plugin.
 
-The full MIT License notice is included in `includes/data/blocked-domains.php`.
+The full MIT License notice is included in the plugin's `blocked-domains.php` data file.
 
 == Installation ==
 

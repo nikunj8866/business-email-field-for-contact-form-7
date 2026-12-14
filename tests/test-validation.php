@@ -5,7 +5,7 @@
  * @package BusinessEmailFieldForCF7
  */
 
-use BusinessEmailFieldForCF7\Domain_Rule_Resolver;
+use BusinessEmailFieldForCF7\Domain_Rules;
 use BusinessEmailFieldForCF7\Validation;
 use PHPUnit\Framework\TestCase;
 
@@ -19,7 +19,7 @@ class Test_Validation extends TestCase {
 	 */
 	protected function setUp(): void {
 		befcf7_test_reset_hooks();
-		Domain_Rule_Resolver::reset();
+		Domain_Rules::reset();
 
 		WPCF7_Submission::$instance               = new WPCF7_Submission();
 		WPCF7_Submission::$instance->contact_form = new WPCF7_ContactForm( 55 );
@@ -135,7 +135,7 @@ class Test_Validation extends TestCase {
 				return $domains;
 			}
 		);
-		Domain_Rule_Resolver::reset();
+		Domain_Rules::reset();
 
 		$this->assertTrue( $this->run_validation( 'jane@gmail.com' )->is_valid() );
 		$this->assertSame( array( 'gmail.com', 'valid', 55, 'your-email' ), $this->actions()[1] );

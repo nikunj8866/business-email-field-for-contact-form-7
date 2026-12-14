@@ -1,11 +1,11 @@
 <?php
 /**
- * Tests for Domain_Rule_Resolver.
+ * Tests for Domain_Rules.
  *
  * @package BusinessEmailFieldForCF7
  */
 
-use BusinessEmailFieldForCF7\Domain_Rule_Resolver;
+use BusinessEmailFieldForCF7\Domain_Rules;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -18,7 +18,7 @@ class Test_Domain_Rules extends TestCase {
 	 */
 	protected function setUp(): void {
 		befcf7_test_reset_hooks();
-		Domain_Rule_Resolver::reset();
+		Domain_Rules::reset();
 	}
 
 	/**
@@ -49,7 +49,7 @@ class Test_Domain_Rules extends TestCase {
 	 */
 	public function test_predefined_domains_are_blocked() {
 		foreach ( array( 'gmail.com', 'yahoo.co.in', 'mailinator.com' ) as $domain ) {
-			$result = Domain_Rule_Resolver::resolve( $domain, 1, 'your-email' );
+			$result = Domain_Rules::resolve( $domain, 1, 'your-email' );
 			$this->assertSame( 'blocked', $result['decision'], $domain );
 			$this->assertSame( 'global', $result['scope'] );
 			$this->assertSame( $domain, $result['domain'] );
@@ -60,7 +60,7 @@ class Test_Domain_Rules extends TestCase {
 	 * Unlisted domains have no rule.
 	 */
 	public function test_unlisted_domain_has_no_rule() {
-		$result = Domain_Rule_Resolver::resolve( 'acme-corp.example', 1, 'your-email' );
+		$result = Domain_Rules::resolve( 'acme-corp.example', 1, 'your-email' );
 
 		$this->assertSame(
 			array(
@@ -76,15 +76,15 @@ class Test_Domain_Rules extends TestCase {
 	 * Matching is exact.
 	 */
 	public function test_exact_matching() {
-		$this->assertSame( 'no_rule', Domain_Rule_Resolver::resolve( 'notgmail-example.com', 1, 'f' )['decision'] );
-		$this->assertSame( 'no_rule', Domain_Rule_Resolver::resolve( 'sub.gmail.com', 1, 'f' )['decision'] );
+		$this->assertSame( 'no_rule', Domain_Rules::resolve( 'notgmail-example.com', 1, 'f' )['decision'] );
+		$this->assertSame( 'no_rule', Domain_Rules::resolve( 'sub.gmail.com', 1, 'f' )['decision'] );
 	}
 
 	/**
 	 * The global allowed list is empty by default.
 	 */
 	public function test_default_allowed_list_is_empty() {
-		Domain_Rule_Resolver::resolve( 'gmail.com', 1, 'f' );
+		Domain_Rules::resolve( 'gmail.com', 1, 'f' );
 
 		$calls = befcf7_test_calls( 'befcf7_allowed_domains' );
 		$this->assertCount( 1, $calls );
@@ -97,7 +97,7 @@ class Test_Domain_Rules extends TestCase {
 	public function test_global_allow_beats_global_block() {
 		$this->add_domain( 'befcf7_allowed_domains', 'GMAIL.com' );
 
-		$result = Domain_Rule_Resolver::resolve( 'gmail.com', 1, 'f' );
+		$result = Domain_Rules::resolve( 'gmail.com', 1, 'f' );
 		$this->assertSame( 'allowed', $result['decision'] );
 		$this->assertSame( 'global', $result['scope'] );
 	}
@@ -114,8 +114,8 @@ class Test_Domain_Rules extends TestCase {
 			}
 		);
 
-		$this->assertSame( 'blocked', Domain_Rule_Resolver::resolve( 'personalmail.example', 1, 'f' )['decision'] );
-		$this->assertSame( 'no_rule', Domain_Rule_Resolver::resolve( 'yandex.com', 1, 'f' )['decision'] );
+		$this->assertSame( 'blocked', Domain_Rules::resolve( 'personalmail.example', 1, 'f' )['decision'] );
+		$this->assertSame( 'no_rule', Domain_Rules::resolve( 'yandex.com', 1, 'f' )['decision'] );
 	}
 
 	/**
@@ -129,7 +129,7 @@ class Test_Domain_Rules extends TestCase {
 			}
 		);
 
-		$this->assertSame( 'blocked', Domain_Rule_Resolver::resolve( 'gmail.com', 1, 'f' )['decision'] );
+		$this->assertSame( 'blocked', Domain_Rules::resolve( 'gmail.com', 1, 'f' )['decision'] );
 	}
 
 	/**
@@ -146,7 +146,7 @@ class Test_Domain_Rules extends TestCase {
 			$this->add_domain( $hook, 'gmail.com', 7, 'work-email' );
 		}
 
-		$result = Domain_Rule_Resolver::resolve( 'gmail.com', 7, 'work-email' );
+		$result = Domain_Rules::resolve( 'gmail.com', 7, 'work-email' );
 
 		$this->assertSame( $decision, $result['decision'] );
 		$this->assertSame( $scope, $result['scope'] );
@@ -172,7 +172,7 @@ class Test_Domain_Rules extends TestCase {
 	 * Form and field filters receive the documented arguments.
 	 */
 	public function test_scoped_filters_receive_context() {
-		Domain_Rule_Resolver::resolve( 'acme.example', 12, 'work-email' );
+		Domain_Rules::resolve( 'acme.example', 12, 'work-email' );
 
 		$this->assertSame( array( array(), 12, 'work-email' ), befcf7_test_calls( 'befcf7_field_allowed_domains' )[0] );
 		$this->assertSame( array( array(), 12, 'work-email' ), befcf7_test_calls( 'befcf7_field_blocked_domains' )[0] );
@@ -187,10 +187,10 @@ class Test_Domain_Rules extends TestCase {
 	public function test_lists_are_cached_per_scope() {
 		$this->add_domain( 'befcf7_form_allowed_domains', 'gmail.com', 1 );
 
-		$this->assertSame( 'allowed', Domain_Rule_Resolver::resolve( 'gmail.com', 1, 'a' )['decision'] );
-		$this->assertSame( 'blocked', Domain_Rule_Resolver::resolve( 'gmail.com', 2, 'a' )['decision'] );
-		$this->assertSame( 'allowed', Domain_Rule_Resolver::resolve( 'gmail.com', 1, 'b' )['decision'] );
-		Domain_Rule_Resolver::resolve( 'yahoo.com', 1, 'a' );
+		$this->assertSame( 'allowed', Domain_Rules::resolve( 'gmail.com', 1, 'a' )['decision'] );
+		$this->assertSame( 'blocked', Domain_Rules::resolve( 'gmail.com', 2, 'a' )['decision'] );
+		$this->assertSame( 'allowed', Domain_Rules::resolve( 'gmail.com', 1, 'b' )['decision'] );
+		Domain_Rules::resolve( 'yahoo.com', 1, 'a' );
 
 		$this->assertCount( 1, befcf7_test_calls( 'befcf7_blocked_domains' ) );
 		$this->assertCount( 2, befcf7_test_calls( 'befcf7_form_allowed_domains' ) );

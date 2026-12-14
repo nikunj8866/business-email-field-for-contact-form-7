@@ -16,7 +16,6 @@
 		"lint": "phpcs",
 		"lint:fix": "phpcbf",
 		"test": "phpunit",
-		"build:domains": "php bin/build-blocked-domains.php",
 		"package": "bash bin/package.sh"
 	},
 	"config": {

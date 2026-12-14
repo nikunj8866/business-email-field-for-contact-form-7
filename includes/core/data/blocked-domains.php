@@ -32,7 +32,10 @@
  * - disposable-email-domains, https://github.com/disposable-email-domains/disposable-email-domains
  *   CC0 1.0 Universal (public domain dedication).
  *
- * - Project additions (bin/project-blocked-domains.txt), part of this plugin, GPL-2.0-or-later.
+ * - Project additions (bin/project-blocked-domains.txt), part of business-email-core, GPL-2.0-or-later.
+ *
+ * Copied from business-email-core 1.0.0 by its bin/sync.php. Do not edit
+ * this copy; change business-email-core and sync again.
  *
  * @package BusinessEmailFieldForCF7
  */

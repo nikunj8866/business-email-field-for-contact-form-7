@@ -203,7 +203,7 @@ The resolver must not flatten all scopes into one list because doing so would lo
 
 ### Predefined blocked domains
 
-The plugin ships a list of 37,441 free, personal, and temporary email domains in `includes/data/blocked-domains.php`.
+The plugin ships a list of 37,441 free, personal, and temporary email domains in `includes/core/data/blocked-domains.php`, copied from [business-email-core](https://github.com/nikunj8866/business-email-core).
 
 | Source | License |
 |---|---|
