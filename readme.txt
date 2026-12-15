@@ -4,7 +4,7 @@ Tags: contact form 7, email validation, business email, lead generation, disposa
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,15 @@ Use it on B2B lead forms, demo requests, quote requests and trial sign-ups where
 * Developer hooks to allow or block domains for the whole site, one form or one field, and to override messages in code.
 * Error messages you can edit per form in the Contact Form 7 **Messages** tab.
 * No settings page of its own, no extra database tables or options, no front-end CSS or JavaScript and no external requests.
+
+= Business Email Pro =
+
+This plugin is complete and free. [Business Email Pro](https://nikunj8866.github.io/business-email/) is an optional paid add-on that adds:
+
+* Typo suggestions: "Did you mean jo@gmail.com?" for mistyped domains such as gmial.com or acme.con.
+* A real-domain check that rejects domains that can't receive email.
+* Soft mode: accept personal addresses and label each lead "Business email" or "Personal email" in the notification email.
+* Site-wide allow and block lists, and a blocked-domain list that updates every week.
 
 = What it does not do =
 
@@ -190,10 +199,16 @@ Fires once after each business email field is validated, for logging or integrat
 
 == Changelog ==
 
+= 1.0.1 =
+* Added a "Go Pro" link on the Plugins screen and a short description of the optional Business Email Pro add-on. The link is hidden when Pro is installed.
+
 = 1.0.0 =
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Adds a link to the optional Pro add-on. No changes to validation.
 
 = 1.0.0 =
 First release.

@@ -100,6 +100,14 @@ function esc_html( $text ) {
 	return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
 }
 
+function esc_html__( $text, $domain = 'default' ) {
+	return esc_html( $text );
+}
+
+function esc_url( $url ) {
+	return $url;
+}
+
 function esc_html_e( $text, $domain = 'default' ) {
 	echo esc_html( $text );
 }

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Business Email Field for Contact Form 7
  * Description:       Adds a Business Email field to Contact Form 7 that rejects personal and temporary email domains.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Requires Plugins:  contact-form-7
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BEFCF7_VERSION', '1.0.0' );
+define( 'BEFCF7_VERSION', '1.0.1' );
 define( 'BEFCF7_PLUGIN_FILE', __FILE__ );
 define( 'BEFCF7_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BEFCF7_MIN_CF7_VERSION', '6.0' );
