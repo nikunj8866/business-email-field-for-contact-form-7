@@ -307,14 +307,50 @@ class WPCF7_FormTag {
 
 class WPCF7_ContactForm {
 	private $id;
+	public $tags     = array();
+	public $messages = array();
 
-	public function __construct( $id ) {
-		$this->id = $id;
+	public function __construct( $id, $tags = array(), $messages = array() ) {
+		$this->id       = $id;
+		$this->tags     = $tags;
+		$this->messages = $messages;
 	}
 
 	public function id() {
 		return $this->id;
 	}
+
+	public function scan_form_tags( $cond = array() ) {
+		$basetypes = (array) ( $cond['basetype'] ?? array() );
+
+		return array_values(
+			array_filter(
+				$this->tags,
+				static function ( $tag ) use ( $basetypes ) {
+					return array() === $basetypes || in_array( $tag->basetype, $basetypes, true );
+				}
+			)
+		);
+	}
+
+	public function message( $status ) {
+		return $this->messages[ $status ] ?? '';
+	}
+}
+
+/**
+ * Records the rules added to a CF7 form schema.
+ */
+class BEFCF7_Test_Schema {
+	public $rules = array();
+
+	public function addRule( $rule ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid -- CF7's method name.
+		$this->rules[] = $rule;
+	}
+}
+
+function wpcf7_swv_create_rule( $rule_name, $properties = array() ) {
+	return array_merge( array( 'rule' => $rule_name ), $properties );
 }
 
 class WPCF7_Submission {

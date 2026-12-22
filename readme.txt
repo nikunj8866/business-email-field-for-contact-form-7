@@ -4,7 +4,7 @@ Tags: contact form 7, email validation, business email, lead generation, disposa
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -199,6 +199,10 @@ Fires once after each business email field is validated, for logging or integrat
 
 == Changelog ==
 
+= 1.0.2 =
+* Fixed: a required business email field used in the Reply-To, Cc or Bcc mail header no longer shows an "Invalid mailbox syntax" configuration error. The field now tells Contact Form 7 that it always holds an email address, like the standard email field.
+* Visitors now see "Please enter a valid email address" while typing, as with the standard email field.
+
 = 1.0.1 =
 * Added a "Go Pro" link on the Plugins screen and a short description of the optional Business Email Pro add-on. The link is hidden when Pro is installed.
 
@@ -206,6 +210,9 @@ Fires once after each business email field is validated, for logging or integrat
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Fixes the "Invalid mailbox syntax" configuration error when a business email field is used in Reply-To.
 
 = 1.0.1 =
 Adds a link to the optional Pro add-on. No changes to validation.

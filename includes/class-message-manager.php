@@ -74,17 +74,25 @@ final class Message_Manager {
 	 * Forms saved before this plugin was active have no value until they are
 	 * saved again, and a field left empty in the Messages tab also falls back.
 	 *
-	 * @param string $type One of the class constants.
+	 * @param string      $type         One of the class constants.
+	 * @param object|null $contact_form Optional. CF7 contact form to read
+	 *                                  from. Default: CF7's current form.
 	 * @return string
 	 */
-	public static function get_form_message( $type ) {
+	public static function get_form_message( $type, $contact_form = null ) {
 		$default = self::get_default( $type );
 
-		if ( ! isset( self::CF7_KEYS[ $type ] ) || ! function_exists( 'wpcf7_get_message' ) ) {
+		if ( ! isset( self::CF7_KEYS[ $type ] ) ) {
 			return $default;
 		}
 
-		$message = wpcf7_get_message( self::CF7_KEYS[ $type ] );
+		if ( is_object( $contact_form ) && method_exists( $contact_form, 'message' ) ) {
+			$message = $contact_form->message( self::CF7_KEYS[ $type ] );
+		} elseif ( function_exists( 'wpcf7_get_message' ) ) {
+			$message = wpcf7_get_message( self::CF7_KEYS[ $type ] );
+		} else {
+			return $default;
+		}
 
 		if ( ! is_string( $message ) || '' === trim( $message ) ) {
 			return $default;
@@ -99,15 +107,19 @@ final class Message_Manager {
 	 * Call this only when an error is reported. It applies one filter, once.
 	 * The filter receives the form's Messages tab value (or the default).
 	 *
-	 * @param string $type       One of the class constants.
-	 * @param string $email      Submitted email, or empty string for required errors.
-	 * @param string $domain     Normalized domain, or empty string for required and invalid errors.
-	 * @param int    $form_id    CF7 form ID.
-	 * @param string $field_name CF7 field name.
+	 * @param string      $type         One of the class constants.
+	 * @param string      $email        Submitted email, or empty string for required
+	 *                                  errors and schema rules.
+	 * @param string      $domain       Normalized domain, or empty string for required
+	 *                                  and invalid errors.
+	 * @param int         $form_id      CF7 form ID.
+	 * @param string      $field_name   CF7 field name.
+	 * @param object|null $contact_form Optional. CF7 contact form to read the
+	 *                                  Messages tab from. Default: CF7's current form.
 	 * @return string Plain-text message.
 	 */
-	public static function get( $type, $email, $domain, $form_id, $field_name ) {
-		$default = self::get_form_message( $type );
+	public static function get( $type, $email, $domain, $form_id, $field_name, $contact_form = null ) {
+		$default = self::get_form_message( $type, $contact_form );
 
 		switch ( $type ) {
 			case self::REQUIRED:
@@ -132,7 +144,8 @@ final class Message_Manager {
 				 * @since 1.0.0
 				 *
 				 * @param string $message    Message.
-				 * @param string $email      Submitted value, or an empty string if it was not a string.
+				 * @param string $email      Submitted value, or an empty string if it was not
+				 *                           a string or the message is for CF7's form schema.
 				 * @param string $domain     Always an empty string.
 				 * @param int    $form_id    CF7 form ID.
 				 * @param string $field_name CF7 field name.

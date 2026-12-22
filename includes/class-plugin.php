@@ -89,6 +89,8 @@ final class Plugin {
 
 		add_filter( 'wpcf7_messages', array( Message_Manager::class, 'register_cf7_messages' ) );
 
+		add_action( 'wpcf7_swv_create_schema', array( Schema::class, 'add_rules' ), 10, 2 );
+
 		add_filter( 'wpcf7_validate_business_email', array( Validation::class, 'validate' ), 10, 2 );
 		add_filter( 'wpcf7_validate_business_email*', array( Validation::class, 'validate' ), 10, 2 );
 	}
