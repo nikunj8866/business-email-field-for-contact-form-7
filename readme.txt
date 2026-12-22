@@ -8,13 +8,13 @@ Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds a Business Email field to Contact Form 7 that rejects free, personal and temporary email addresses.
+Require a business or work email in Contact Form 7. Blocks Gmail, Yahoo, Outlook and 37,000+ free and disposable email domains.
 
 == Description ==
 
-Business Email Field for Contact Form 7 adds a new **Business Email** field type to Contact Form 7. It works like the standard email field, but rejects addresses from free, personal and temporary (disposable) email providers such as Gmail, Yahoo, Outlook and Mailinator.
+Business Email Field for Contact Form 7 adds a new **Business Email** field type to Contact Form 7, so visitors must enter a work or company email address. It works like the standard email field, but blocks Gmail, Yahoo, Outlook, Mailinator and other free, personal and temporary (disposable) email addresses.
 
-Use it on B2B lead forms, demo requests, quote requests and trial sign-ups where you want a work address.
+Use it on B2B lead forms, demo requests, quote requests and trial sign-ups, where a free email address tells you nothing about the company behind the lead.
 
 = Features =
 
